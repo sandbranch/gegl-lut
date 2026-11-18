@@ -6,7 +6,7 @@
 Lustre), Hald CLUTs; tetrahedral and trilinear; strength; encoding and
 color space; clamp or extrapolate; cache; clear errors in the dialog.
 Tested with tests/check.sh (205 checks, also under ASan and UBSan),
-tests/gimp-check.sh (GIMP 3.2.6 Flatpak, XCF, command line),
+tests/gimp-check.sh (the native GIMP 3.2.8, XCF, command line),
 tests/crosscheck.sh (FFmpeg, largest difference 1.8e-7), and looked at in
 GIMP's real dialog on Broadway (docs/*.png).
 

@@ -13,8 +13,8 @@ editable later in the layer's effects and kept in XCF files.
 
 GIMP 3.2 has no LUT filter. G'MIC's "Apply External CLUT" works but is
 destructive and lives in G'MIC's own dialog. GEGL has no LUT operation
-either (checked in GEGL master, its workshop included, and in the 472
-operations of the GIMP 3.2.6 Flatpak), and GIMP issue
+either (checked in 2026-09 in GEGL master, its workshop included, and in
+the 472 operations of the GIMP 3.2.6 Flatpak used then), and GIMP issue
 [#15505](https://gitlab.gnome.org/GNOME/gimp/-/work_items/15505), the
 checklist for importing PSD adjustment layers as GEGL filters, lists Color
 Look-up as "Not sure what the equivalent GEGL filter(s) would be". This
@@ -120,20 +120,26 @@ results.
 
 ## Building and installing
 
-Needs meson, ninja, a C compiler and the GEGL development files (0.4.62 or
-newer).
+For the native GIMP 3 (the GIMP Flatpak is not supported). Needs meson,
+ninja, a C compiler and the GEGL development files (0.4.62 or newer); on
+Debian and Ubuntu:
+
+    sudo apt install gimp libgimp-3.0-dev meson ninja-build
+
+The operation goes to `~/.local/share/gegl-0.4/plug-ins`:
 
     meson setup build -Dmoduledir=$HOME/.local/share/gegl-0.4/plug-ins
     ninja -C build install
 
-For the Flatpak version of GIMP, build inside it with
-[gimp-devtools](https://github.com/sandbranch/gimp-devtools),
-which installs into `~/.var/app/org.gimp.GIMP/data/gegl-0.4/plug-ins`:
+Or the same through
+[gimp-devtools](https://github.com/sandbranch/gimp-devtools), which
+finds the folder:
 
     gimp-build.sh . meson setup build -Dmoduledir=\$GEGL_OPDIR
     gimp-build.sh . ninja -C build install
 
-Restart GIMP after installing. On the command line:
+Restart GIMP after installing. On the gegl command line (on Debian and
+Ubuntu the package `gegl`):
 
     gegl photo.jpg -o graded.jpg -- lut:color-lookup path=look.cube strength=0.8
 
@@ -143,7 +149,7 @@ All of them need no network or display, and generate their LUT files
 (`tests/fixtures` holds a few small ones made for the tests).
 
 - `tests/check.sh`: 205 pass/fail checks (`tests/check.c`), built and run
-  twice in the Flatpak SDK, as usual and with AddressSanitizer and UBSan
+  twice against the native GIMP's GEGL, as usual and with AddressSanitizer and UBSan
   (with leak checks of this code). Identities of 2 to 65 points in
   `.cube`, `.3dl` and Hald CLUTs; affine transforms, which interpolation
   must reproduce exactly; a gamma curve (linear between the points and
@@ -155,18 +161,19 @@ All of them need no network or display, and generate their LUT files
   against babl and the sRGB formulas; 44 bad files; the cache; 8 bit,
   gray and RGB images; the fixtures. `tests/check.sh quick` skips the
   sanitizer build.
-- `tests/gimp-check.sh`: the filter in the Flatpak GIMP without a window
+- `tests/gimp-check.sh`: the filter in the native GIMP without a window
   (a throwaway profile in `tests/output`): on float, linear and 8 bit
   images, through an XCF save and load, against plain GEGL and against
-  the `gegl` command line.
+  the `gegl` command line (the package `gegl`).
 - `tests/crosscheck.sh`: against FFmpeg's `lut3d`, `haldclut` and `lut1d`
   filters (needs ffmpeg and numpy): the largest difference is 1.8e-7.
 - `tests/bench.sh`: times on a 24 megapixel image.
 
 ## Speed
 
-On a Ryzen 9 5900X (12 cores, 24 threads), a 6000 x 4000 image, GIMP's
-Flatpak GEGL 0.4.72:
+On a Ryzen 9 5900X (12 cores, 24 threads), a 6000 x 4000 image, GEGL
+0.4.72 (measured 2026-09 with the GEGL of the GIMP Flatpak; the native
+GIMP 3.2.8 here has the same GEGL version):
 
 | | 24 threads, float | 24 threads, 8 bit | 1 thread, float |
 |---|---|---|---|

@@ -2,8 +2,8 @@
 # Compares the operation with FFmpeg's lut3d, haldclut and lut1d filters on
 # a generated image and generated LUTs (tests/crosscheck.py). FFmpeg and
 # numpy run on this machine; the operation runs through tests/lut-apply.c,
-# built in build/ (or $BUILD), inside the Flatpak SDK with the Flatpak GIMP
-# or natively with GIMP_FLATPAK=0. Writes to tests/output/crosscheck.
+# built in build/ (or $BUILD), against the native GIMP's GEGL
+# (gimp-devtools/gimp-build.sh). Writes to tests/output/crosscheck.
 # The operation runs isolated from your folders (GIMP_RUN_HOME,
 # tests/output/gimp-home: see gimp-build.sh).
 # Before and after, it lists your folders of GIMP and the other apps
@@ -30,12 +30,8 @@ export GIMP_RUN_HOME
 snapshot_take "$here/output/snapshot-cross-before.txt"
 
 gimp_build=${GIMP_BUILD:-$top/../gimp-devtools/gimp-build.sh}
-if [ "${GIMP_FLATPAK:-1}" = 1 ] && command -v flatpak >/dev/null 2>&1 &&
-   flatpak info org.gimp.GIMP >/dev/null 2>&1; then
-  apply="$gimp_build $top $build/lut-apply $build/color-lookup.so"
-else
-  apply="$top/$build/lut-apply $top/$build/color-lookup.so"
-fi
+[ -x "$gimp_build" ] || { echo "no gimp-build.sh at $gimp_build (set GIMP_BUILD)" >&2; exit 2; }
+apply="$gimp_build $top $build/lut-apply $build/color-lookup.so"
 rc=0
 LUT_APPLY="$apply" python3 "$here/crosscheck.py" "$out" || rc=$?
 snapshot_check "$here/output/snapshot-cross-before.txt" "" || rc=1
