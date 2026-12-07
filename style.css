@@ -1,0 +1,250 @@
+/* gegl-lut: black page, grey panels, "+ Heading:" sections, after the
+   Hald CLUT page at quelsolaar.com. The recurring rule is the 64 points
+   of a level 2 identity Hald CLUT in raster order. */
+
+:root {
+  --page: #000;
+  --panel: #2e2e2e;
+  --panel-2: #262626;
+  --text: #dcdcdc;
+  --muted: #a8a8a8;
+  --head: #fff;
+  --link: #9fd8ff;
+  --guide: #ff4dff;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "URW Palladio L", P052, "Book Antiqua", Georgia, serif;
+  --mono: "DejaVu Sans Mono", "Liberation Mono", Menlo, Consolas, monospace;
+  --strip: linear-gradient(90deg, #000000 0% 1.562%, #550000 1.562% 3.125%, #aa0000 3.125% 4.688%, #ff0000 4.688% 6.25%, #005500 6.25% 7.812%, #555500 7.812% 9.375%, #aa5500 9.375% 10.94%, #ff5500 10.94% 12.5%, #00aa00 12.5% 14.06%, #55aa00 14.06% 15.62%, #aaaa00 15.62% 17.19%, #ffaa00 17.19% 18.75%, #00ff00 18.75% 20.31%, #55ff00 20.31% 21.88%, #aaff00 21.88% 23.44%, #ffff00 23.44% 25%, #000055 25% 26.56%, #550055 26.56% 28.12%, #aa0055 28.12% 29.69%, #ff0055 29.69% 31.25%, #005555 31.25% 32.81%, #555555 32.81% 34.38%, #aa5555 34.38% 35.94%, #ff5555 35.94% 37.5%, #00aa55 37.5% 39.06%, #55aa55 39.06% 40.62%, #aaaa55 40.62% 42.19%, #ffaa55 42.19% 43.75%, #00ff55 43.75% 45.31%, #55ff55 45.31% 46.88%, #aaff55 46.88% 48.44%, #ffff55 48.44% 50%, #0000aa 50% 51.56%, #5500aa 51.56% 53.12%, #aa00aa 53.12% 54.69%, #ff00aa 54.69% 56.25%, #0055aa 56.25% 57.81%, #5555aa 57.81% 59.38%, #aa55aa 59.38% 60.94%, #ff55aa 60.94% 62.5%, #00aaaa 62.5% 64.06%, #55aaaa 64.06% 65.62%, #aaaaaa 65.62% 67.19%, #ffaaaa 67.19% 68.75%, #00ffaa 68.75% 70.31%, #55ffaa 70.31% 71.88%, #aaffaa 71.88% 73.44%, #ffffaa 73.44% 75%, #0000ff 75% 76.56%, #5500ff 76.56% 78.12%, #aa00ff 78.12% 79.69%, #ff00ff 79.69% 81.25%, #0055ff 81.25% 82.81%, #5555ff 82.81% 84.38%, #aa55ff 84.38% 85.94%, #ff55ff 85.94% 87.5%, #00aaff 87.5% 89.06%, #55aaff 89.06% 90.62%, #aaaaff 90.62% 92.19%, #ffaaff 92.19% 93.75%, #00ffff 93.75% 95.31%, #55ffff 95.31% 96.88%, #aaffff 96.88% 98.44%, #ffffff 98.44% 100%);
+}
+
+* { box-sizing: border-box; }
+
+html { background: var(--page); }
+
+body {
+  margin: 0;
+  color: var(--text);
+  font-family: var(--serif);
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 16px 32px;
+}
+
+a { color: var(--link); }
+a:hover { color: #fff; }
+
+code, pre, .menu, nav, .site, h2, dt, th, figcaption code {
+  font-family: var(--mono);
+}
+code { font-size: 0.86em; color: #f0f0f0; }
+
+/* masthead: a plain link line with pipes, as on the old page */
+.mast { padding-top: 22px; }
+.site {
+  margin: 0 0 6px;
+  color: var(--muted);
+  font-size: 13px;
+  letter-spacing: 0.18em;
+}
+nav {
+  font-size: 14px;
+  color: #666;
+  line-height: 1.9;
+}
+nav a { color: var(--text); text-decoration: none; }
+nav a:hover { color: #fff; text-decoration: underline; }
+
+/* the identity Hald CLUT as a rule */
+hr.strip {
+  border: 0;
+  height: 6px;
+  margin: 18px 0;
+  background: var(--strip);
+}
+
+.panel {
+  background: var(--panel);
+  padding: 26px 30px 22px;
+  margin: 0 0 0;
+}
+
+h1 {
+  margin: 0;
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 46px;
+  letter-spacing: -0.02em;
+  color: var(--head);
+  line-height: 1.1;
+}
+.sub {
+  margin: 4px 0 18px;
+  font-size: 21px;
+  color: var(--muted);
+  font-style: italic;
+}
+
+h2 {
+  margin: 0 0 16px;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--head);
+}
+h2 span { color: var(--guide); }
+
+h3 {
+  margin: 22px 0 6px;
+  font-size: 18px;
+  color: var(--head);
+}
+
+p, ul, dl { margin: 0 0 14px; }
+
+.fine { font-size: 15px; color: var(--muted); }
+.menu { font-size: 0.86em; color: #fff; white-space: nowrap; }
+
+.cols {
+  display: grid;
+  grid-template-columns: 55fr 45fr;
+  gap: 30px;
+  align-items: start;
+}
+#get .cols { grid-template-columns: 1fr 1fr; }
+.cols > *, .fmt > * { min-width: 0; }
+
+/* figures */
+figure { margin: 0; }
+figcaption {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.shot img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid #555;
+}
+.shot.wide { margin-bottom: 22px; }
+#what .cols .shot img { max-width: 300px; width: 100%; }
+#using .shot img { max-width: 374px; width: 100%; }
+
+/* the split Hald CLUT in the intro */
+.hald-box {
+  position: relative;
+  width: 100%;
+  max-width: 352px;
+  aspect-ratio: 1;
+  border: 1px solid #555;
+}
+.hald-grid {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  width: 100%;
+  height: 100%;
+}
+.hald-grid i { display: block; }
+.hald-invert {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  clip-path: inset(0 0 0 50%);
+}
+.guide {
+  position: absolute;
+  top: -10px;
+  bottom: -10px;
+  left: calc(50% - 1px);
+  border-left: 2px dashed var(--guide);
+}
+.hald figcaption { max-width: 352px; }
+
+.pix {
+  display: block;
+  width: 128px;
+  height: 128px;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  border: 1px solid #555;
+}
+
+/* option lists */
+dl.opts dt {
+  margin-top: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+}
+dl.opts dd { margin: 2px 0 0 0; padding-left: 14px; border-left: 2px solid #4a4a4a; }
+
+ul { padding-left: 22px; }
+li { margin-bottom: 6px; }
+
+pre {
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  background: #111;
+  color: #e6e6e6;
+  font-size: 14px;
+  line-height: 1.45;
+  overflow-x: auto;
+  border-left: 3px solid #555;
+}
+
+.notice {
+  padding: 10px 14px;
+  background: var(--panel-2);
+  border-left: 3px solid var(--guide);
+  color: #fff;
+}
+
+/* formats: text beside the file it describes */
+.fmt {
+  display: grid;
+  grid-template-columns: 1fr 250px;
+  gap: 26px;
+  align-items: start;
+  padding: 4px 0 14px;
+  border-bottom: 1px solid #444;
+  margin-bottom: 16px;
+}
+.fmt h3:first-child { margin-top: 0; }
+pre.file { margin: 0; font-size: 13px; }
+.fname {
+  display: block;
+  margin: -10px -12px 8px;
+  padding: 4px 12px;
+  background: #3a3a3a;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+table { border-collapse: collapse; margin: 0 0 12px; font-size: 15px; }
+th, td { padding: 5px 12px 5px 0; text-align: left; border-bottom: 1px solid #4a4a4a; }
+th { font-size: 13px; color: #fff; }
+td { font-family: var(--mono); font-size: 14px; }
+
+.credits li { margin-bottom: 10px; }
+.credits b { color: #fff; }
+
+.foot { padding-top: 0; }
+.foot p { font-size: 15px; margin: 0 0 6px; }
+
+@media (max-width: 720px) {
+  body { font-size: 17px; }
+  .page { padding: 0 10px 24px; }
+  .panel { padding: 20px 16px 16px; }
+  .cols, #get .cols, .fmt { grid-template-columns: 1fr; gap: 18px; }
+  h1 { font-size: 36px; }
+  .hald-box { max-width: 300px; margin: 0 auto; }
+  .hald figcaption { margin-left: auto; margin-right: auto; max-width: 300px; }
+  pre { font-size: 12.5px; }
+}

@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gegl-lut: Color Lookup (LUT) for GIMP 3, .cube, .3dl and Hald CLUT</title>
+<meta name="description" content="A color lookup filter for GIMP 3: applies 3D and 1D LUTs from .cube, .3dl and Hald CLUT files as a non-destructive GEGL filter, with on-canvas preview and split view.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="gegl-lut: Color Lookup (LUT) for GIMP 3">
+<meta property="og:description" content="Apply .cube, .3dl and Hald CLUT LUTs in GIMP 3 as a non-destructive filter: Colors > Color Lookup (LUT)...">
+<meta property="og:url" content="https://sandbranch.github.io/gegl-lut/">
+<meta property="og:image" content="https://sandbranch.github.io/gegl-lut/img/split-view.png">
+<meta property="og:image:alt" content="The Color Lookup (LUT) dialog in GIMP 3 with split view: the LUT on the left, the original on the right">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+
+<header class="mast">
+  <p class="site">SANDBRANCH : GIMP 3 filters</p>
+  <nav>
+    <a href="#what">What it does</a> |
+    <a href="#using">Using it</a> |
+    <a href="#get">Get it</a> |
+    <a href="#formats">Formats</a> |
+    <a href="#spaces">Color spaces</a> |
+    <a href="#tests">Tests</a> |
+    <a href="#lineage">Lineage</a> |
+    <a href="https://github.com/sandbranch/gegl-lut">Source</a>
+  </nav>
+  <hr class="strip">
+</header>
+
+<main>
+
+<section class="intro panel">
+  <div class="cols">
+    <div class="text">
+      <h1>gegl-lut</h1>
+      <p class="sub">Color Lookup (LUT) for GIMP 3</p>
+      <p>A color lookup filter for GIMP 3 (a GEGL operation,
+      <code>lut:color-lookup</code>): it applies 3D and 1D LUTs from
+      <code>.cube</code>, <code>.3dl</code> and Hald CLUT files, the way
+      film looks and color grades are shared between Photoshop, Resolve,
+      Premiere, Lightroom and phone apps.</p>
+      <p>It runs as a non-destructive filter: <span class="menu">Colors &gt;
+      Color Lookup (LUT)...</span>, with on-canvas preview and split view,
+      editable later in the layer's effects and kept in XCF files.</p>
+      <p class="fine">LGPL-3.0-or-later, like GEGL, so that it can be
+      offered upstream as <code>gegl:color-lookup</code>.</p>
+    </div>
+    <figure class="hald">
+      <div class="hald-box" role="img" aria-label="An 8 by 8 pixel Hald CLUT of level 2, enlarged. The left half is the identity; the right half is the repository's inverting test CLUT.">
+        <div class="hald-grid" id="identity"><i style="background:rgb(0,0,0)"></i><i style="background:rgb(85,0,0)"></i><i style="background:rgb(170,0,0)"></i><i style="background:rgb(255,0,0)"></i><i style="background:rgb(0,85,0)"></i><i style="background:rgb(85,85,0)"></i><i style="background:rgb(170,85,0)"></i><i style="background:rgb(255,85,0)"></i><i style="background:rgb(0,170,0)"></i><i style="background:rgb(85,170,0)"></i><i style="background:rgb(170,170,0)"></i><i style="background:rgb(255,170,0)"></i><i style="background:rgb(0,255,0)"></i><i style="background:rgb(85,255,0)"></i><i style="background:rgb(170,255,0)"></i><i style="background:rgb(255,255,0)"></i><i style="background:rgb(0,0,85)"></i><i style="background:rgb(85,0,85)"></i><i style="background:rgb(170,0,85)"></i><i style="background:rgb(255,0,85)"></i><i style="background:rgb(0,85,85)"></i><i style="background:rgb(85,85,85)"></i><i style="background:rgb(170,85,85)"></i><i style="background:rgb(255,85,85)"></i><i style="background:rgb(0,170,85)"></i><i style="background:rgb(85,170,85)"></i><i style="background:rgb(170,170,85)"></i><i style="background:rgb(255,170,85)"></i><i style="background:rgb(0,255,85)"></i><i style="background:rgb(85,255,85)"></i><i style="background:rgb(170,255,85)"></i><i style="background:rgb(255,255,85)"></i><i style="background:rgb(0,0,170)"></i><i style="background:rgb(85,0,170)"></i><i style="background:rgb(170,0,170)"></i><i style="background:rgb(255,0,170)"></i><i style="background:rgb(0,85,170)"></i><i style="background:rgb(85,85,170)"></i><i style="background:rgb(170,85,170)"></i><i style="background:rgb(255,85,170)"></i><i style="background:rgb(0,170,170)"></i><i style="background:rgb(85,170,170)"></i><i style="background:rgb(170,170,170)"></i><i style="background:rgb(255,170,170)"></i><i style="background:rgb(0,255,170)"></i><i style="background:rgb(85,255,170)"></i><i style="background:rgb(170,255,170)"></i><i style="background:rgb(255,255,170)"></i><i style="background:rgb(0,0,255)"></i><i style="background:rgb(85,0,255)"></i><i style="background:rgb(170,0,255)"></i><i style="background:rgb(255,0,255)"></i><i style="background:rgb(0,85,255)"></i><i style="background:rgb(85,85,255)"></i><i style="background:rgb(170,85,255)"></i><i style="background:rgb(255,85,255)"></i><i style="background:rgb(0,170,255)"></i><i style="background:rgb(85,170,255)"></i><i style="background:rgb(170,170,255)"></i><i style="background:rgb(255,170,255)"></i><i style="background:rgb(0,255,255)"></i><i style="background:rgb(85,255,255)"></i><i style="background:rgb(170,255,255)"></i><i style="background:rgb(255,255,255)"></i></div>
+        <img class="hald-invert" src="img/hald-2-invert.png" alt="" width="8" height="8">
+        <span class="guide"></span>
+      </div>
+      <figcaption>A Hald CLUT of level 2: 8 x 8 pixels, 4 points per
+      axis, red changing fastest. Left: the identity, drawn by this page.
+      Right: <code>tests/fixtures/hald-2-invert.png</code> from the
+      repository, the same cube inverted.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<hr class="strip">
+
+<section id="what" class="panel">
+  <h2><span>+</span> What it does:</h2>
+  <figure class="shot wide">
+    <img src="img/split-view.png" width="1120" height="780"
+      alt="GIMP 3 with the Color Lookup (LUT) dialog open on grade-17.cube, Split view checked: the left of the gradient image shows the LUT applied, the right the original">
+    <figcaption>The filter in split view: the LUT on the left, the original
+    on the right.</figcaption>
+  </figure>
+  <div class="cols">
+    <div class="text">
+      <p>GIMP 3.2 has no LUT filter. G'MIC's "Apply External CLUT" works but
+      is destructive and lives in G'MIC's own dialog. GEGL has no LUT
+      operation either (checked in 2026-09 in GEGL master, its workshop
+      included, and in the 472 operations of the GIMP 3.2.6 Flatpak used
+      then).</p>
+      <p>GIMP issue <a href="https://gitlab.gnome.org/GNOME/gimp/-/work_items/15505">#15505</a>,
+      the checklist for importing PSD adjustment layers as GEGL filters,
+      lists Color Look-up as "Not sure what the equivalent GEGL filter(s)
+      would be". This operation is that equivalent.</p>
+      <p>It sits at the foot of the Colors menu, next to Local
+      Threshold.</p>
+    </div>
+    <figure class="shot">
+      <img src="img/colors-menu.png" width="430" height="750"
+        alt="GIMP's Colors menu with Color Lookup (LUT)... near the bottom">
+      <figcaption>Colors &gt; Color Lookup (LUT)...</figcaption>
+    </figure>
+  </div>
+</section>
+
+<hr class="strip">
+
+<section id="using" class="panel">
+  <h2><span>+</span> Using it:</h2>
+  <div class="cols">
+    <div class="text">
+      <dl class="opts">
+        <dt>LUT file</dt>
+        <dd>a <code>.cube</code>, <code>.3dl</code>, or a Hald CLUT image
+        (PNG, TIFF).</dd>
+        <dt>Strength</dt>
+        <dd>0 leaves the image as it is, 1 applies the LUT fully; in
+        between it mixes the two, in the encoding the LUT expects.</dd>
+        <dt>Interpolation</dt>
+        <dd>tetrahedral (the default, as in most grading software) or
+        trilinear, for 3D LUTs. 1D LUTs are interpolated linearly.</dd>
+        <dt>LUT input encoding</dt>
+        <dd>perceptual (the image's sRGB-like curve, the default) or linear
+        light. Most creative LUTs are made for display referred Rec. 709 or
+        sRGB values, which is the perceptual encoding.</dd>
+        <dt>LUT color space</dt>
+        <dd>the image's (the default) or sRGB. See
+        <a href="#spaces">Color spaces</a>.</dd>
+        <dt>Outside the LUT's range</dt>
+        <dd>clamp values to the edge of the LUT's input range (the
+        default), or extend the LUT linearly beyond it.</dd>
+      </dl>
+      <p>The filter works on any image precision; it converts the pixels to
+      the encoding and space the LUT needs and back, and leaves alpha
+      untouched.</p>
+      <p>A LUT file is read once and kept (by path, modification time and
+      size), so the preview is fast. When you edit a LUT file while GIMP is
+      open, the filter uses the new version when it next renders, for
+      example when you change a setting or open the filter again.</p>
+    </div>
+    <figure class="shot">
+      <img src="img/dialog-error.png" width="374" height="442"
+        alt="The Color Lookup (LUT) dialog with no file: The LUT file cannot be used. Film look.cube: the file is not there">
+      <figcaption>If the file cannot be used, the image is left as it is
+      and the dialog says why.</figcaption>
+    </figure>
+  </div>
+
+  <h3>Where to get LUTs</h3>
+  <p>Many free LUT packs exist, for example the Hald CLUT film simulation
+  collection linked from RawTherapee's
+  <a href="https://web.archive.org/web/20260803143350/https://rawpedia.rawtherapee.com/Film_Simulation">Film Simulation</a>
+  page (an archived copy: RawPedia was offline in 2026-12), the CLUTs of <a href="https://gmic.eu/color_presets/">G'MIC</a>,
+  and packs from camera makers for their log profiles. Each pack has its
+  own licence and terms (some are free for personal use only, some need
+  attribution); read them before you share the LUTs or images made with
+  them. This repository contains only LUTs made for its tests.</p>
+</section>
+
+<hr class="strip">
+
+<section id="get" class="panel">
+  <h2><span>+</span> Get it:</h2>
+  <p class="notice">No public release yet: a packaged release is coming.
+  Until then, build it from source.</p>
+  <div class="cols">
+    <div class="text">
+      <h3>Requirements</h3>
+      <ul>
+        <li>The native GIMP 3 (the GIMP Flatpak is not supported). Tested
+        with GIMP 3.2.8 and GEGL 0.4.72.</li>
+        <li>GEGL development files, 0.4.62 or newer.</li>
+        <li>meson, ninja and a C compiler.</li>
+      </ul>
+      <p>On Debian and Ubuntu:</p>
+<pre>sudo apt install gimp libgimp-3.0-dev meson ninja-build</pre>
+    </div>
+    <div class="text">
+      <h3>Build and install</h3>
+      <p>The operation goes to
+      <code>~/.local/share/gegl-0.4/plug-ins</code>:</p>
+<pre>git clone https://github.com/sandbranch/gegl-lut
+cd gegl-lut
+meson setup build -Dmoduledir=$HOME/.local/share/gegl-0.4/plug-ins
+ninja -C build install</pre>
+      <p>Or the same through
+      <a href="https://github.com/sandbranch/gimp-devtools">gimp-devtools</a>,
+      which finds the folder:</p>
+<pre>gimp-build.sh . meson setup build -Dmoduledir=\$GEGL_OPDIR
+gimp-build.sh . ninja -C build install</pre>
+      <p>Restart GIMP after installing.</p>
+    </div>
+  </div>
+  <h3>On the command line</h3>
+  <p>With the <code>gegl</code> tool (on Debian and Ubuntu the package
+  <code>gegl</code>):</p>
+<pre>gegl photo.jpg -o graded.jpg -- lut:color-lookup path=look.cube strength=0.8</pre>
+</section>
+
+<hr class="strip">
+
+<section id="formats" class="panel">
+  <h2><span>+</span> Formats:</h2>
+  <div class="fmt">
+    <div class="fmt-text">
+      <h3>Adobe / Iridas <code>.cube</code></h3>
+      <p>Cube LUT Specification 1.0: <code>LUT_3D_SIZE</code> 2 to 256,
+      <code>LUT_1D_SIZE</code> 2 to 65536, <code>DOMAIN_MIN</code>,
+      <code>DOMAIN_MAX</code>, <code>TITLE</code>, comments, blank lines,
+      Windows and old Mac line ends, keywords in any case, numbers read the
+      same in every locale.</p>
+      <h3>Resolve <code>.cube</code></h3>
+      <p><code>LUT_1D_INPUT_RANGE</code>, <code>LUT_3D_INPUT_RANGE</code>,
+      and a 1D "shaper" LUT followed by a 3D LUT in one file (the 1D table
+      first, as Blackmagic describes it). Other programs' keywords are
+      ignored.</p>
+    </div>
+<pre class="file"><span class="fname">tests/fixtures/swap-crlf.cube</span>
+# channel swap
+TITLE "swap, CRLF"
+
+LUT_3D_SIZE 2
+DOMAIN_MIN 0.0 0.0 0.0
+DOMAIN_MAX 1.0 1.0 1.0
+# the table
+0.0 0.0 0.0
+0.0 0.0 1.0
+1.0 0.0 0.0
+1.0 0.0 1.0
+0.0 1.0 0.0
+0.0 1.0 1.0
+1.0 1.0 0.0
+1.0 1.0 1.0</pre>
+  </div>
+  <div class="fmt">
+    <div class="fmt-text">
+      <h3>Autodesk <code>.3dl</code></h3>
+      <p>Flame and Lustre: whole numbers; the first line is the input grid
+      (for example <code>0 64 128 ... 1023</code>); then the table with
+      blue changing fastest. The output bit depth comes from Lustre's
+      <code>Mesh &lt;input bits&gt; &lt;output bits&gt;</code> line, or
+      else, as OpenColorIO does it, from the largest value. A grid within
+      2 codes of even spacing is taken as even; an uneven grid places the
+      points at its input values. <code>3DMESH</code>, <code>LUT8</code>
+      and <code>gamma</code> lines are read and skipped.</p>
+    </div>
+<pre class="file"><span class="fname">tests/fixtures/flame-swap-3.3dl</span>
+# Flame style, 3 points
+0 512 1023
+
+0 0 0
+0 512 0
+0 1023 0
+512 0 0
+512 512 0
+...</pre>
+  </div>
+  <div class="fmt">
+    <div class="fmt-text">
+      <h3>Hald CLUT images</h3>
+      <p>Level L is an image of L<sup>3</sup> x L<sup>3</sup> pixels
+      holding a cube of L<sup>2</sup> points per axis, red changing fastest
+      in raster order, as G'MIC, RawTherapee, darktable, ImageMagick and
+      FFmpeg use them; levels 2 to 16, 8 or 16 bit PNG and TIFF (float too;
+      these are tested). JPEG, WebP and EXR files go to GEGL's loaders too,
+      but are not tested. The values are taken as they are in the file.</p>
+    </div>
+    <figure class="hald small">
+      <img class="pix" src="img/hald-2-invert.png" width="8" height="8"
+        alt="An 8 by 8 pixel Hald CLUT, enlarged: the inverting test CLUT">
+      <figcaption><code>tests/fixtures/hald-2-invert.png</code>, 8 x 8
+      pixels, 16 bit</figcaption>
+    </figure>
+  </div>
+  <p>A file that is missing, empty, not a LUT, damaged or cut short, has
+  the wrong number of lines, numbers that are not numbers (or not finite,
+  or beyond 10<sup>6</sup>), sizes out of range or an empty input range
+  leaves the image as it is, with one warning per version of the file and
+  the reason in the dialog. Values of the image that are NaN or infinite
+  give finite results.</p>
+</section>
+
+<hr class="strip">
+
+<section id="spaces" class="panel">
+  <h2><span>+</span> Color spaces:</h2>
+  <p>A LUT is a table of numbers, made for one color space and one
+  encoding; the file does not say which. What the filter does with an
+  image in another space:</p>
+  <dl class="opts">
+    <dt>LUT color space: the image's</dt>
+    <dd>applies the table to the image's own values, in the image's color
+    space and with its curve. That is what Photoshop's Color Lookup does,
+    and what PSD import needs. For an sRGB image (the usual case) it is
+    exactly right for an sRGB or Rec. 709 LUT. For an image in a wider
+    space (Adobe RGB, Rec. 2020, ProPhoto), a LUT made for sRGB then gives
+    more saturated colors than its maker saw.</dd>
+    <dt>LUT color space: sRGB</dt>
+    <dd>converts the image to sRGB for the LUT and back (babl does the
+    conversions). The LUT sees what it was made for. Colors outside sRGB
+    become values below 0 or above 1, which the LUT clamps unless
+    "Outside the LUT's range" is set to extrapolate; with extrapolation a
+    LUT near the identity keeps them.</dd>
+    <dt>Perceptual</dt>
+    <dd>means the curve of the chosen space: the sRGB curve for sRGB, gamma
+    2.2 for Adobe RGB. For an image whose profile has a linear curve,
+    perceptual is linear too; choose LUT color space sRGB for a LUT made for
+    sRGB values.</dd>
+  </dl>
+  <p>LUTs for log footage (S-Log, LogC, V-Log) expect camera log values,
+  which photos do not have; they are for video.</p>
+</section>
+
+<hr class="strip">
+
+<section id="tests" class="panel">
+  <h2><span>+</span> Tests and speed:</h2>
+  <div class="cols">
+    <div class="text">
+      <p>None of the tests need a network or a display; they generate their
+      own LUT files.</p>
+      <ul>
+        <li><code>tests/check.sh</code>: 205 pass/fail checks, run as usual
+        and again with AddressSanitizer and UBSan. Identities of 2 to 65
+        points in all three formats, affine transforms that interpolation
+        must reproduce exactly, a gamma curve, a colorful grade against a
+        double precision reference, 44 bad files, and more.</li>
+        <li><code>tests/gimp-check.sh</code>: the filter in the native GIMP
+        without a window, on float, linear and 8 bit images, through an XCF
+        save and load, against plain GEGL and the <code>gegl</code>
+        command line.</li>
+        <li><code>tests/crosscheck.sh</code>: against FFmpeg's
+        <code>lut3d</code>, <code>haldclut</code> and <code>lut1d</code>
+        filters; the largest difference is 1.8e-7.</li>
+      </ul>
+    </div>
+    <div class="text">
+      <p>A 6000 x 4000 image on a Ryzen 9 5900X (12 cores), GEGL 0.4.72,
+      float, 24 threads:</p>
+      <table>
+        <thead><tr><th></th><th>tetrahedral</th><th>trilinear</th></tr></thead>
+        <tbody>
+          <tr><th>33 points</th><td>0.038 s</td><td>0.044 s</td></tr>
+          <tr><th>65 points</th><td>0.040 s</td><td>0.043 s</td></tr>
+        </tbody>
+      </table>
+      <p class="fine">For 8 bit images about 0.19 s, which is GEGL's
+      conversion to float and back. The full table, with one thread, is in
+      the <a href="https://github.com/sandbranch/gegl-lut#speed">README</a>.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="strip">
+
+<section id="lineage" class="panel">
+  <h2><span>+</span> Lineage and credits:</h2>
+  <p>gegl-lut is new code, written for GIMP 3 and GEGL. It reads files
+  from a long tradition, and owes its idea of a LUT as a picture to the
+  people below.</p>
+  <ul class="credits">
+    <li><b>Eskil Steenberg</b> described the Hald CLUT on his
+    <a href="https://www.quelsolaar.com/technology/clut.html">Hald CLUT page</a>
+    at quelsolaar.com: any color correction stored as an ordinary image,
+    made by correcting an identity CLUT in any program. This page's black
+    and grey panels and its "+ Heading:" sections are a nod to his.</li>
+    <li><b>RawTherapee</b> and its
+    <a href="https://web.archive.org/web/20260803143350/https://rawpedia.rawtherapee.com/Film_Simulation">Film Simulation</a>
+    page (archived copy) made Hald CLUT "looks" a one-click tool, and offer the
+    RawTherapee Film Simulation Collection for download.</li>
+    <li><b>Pat David</b> made many of the film emulations in that collection; his
+    <a href="https://patdavid.net/2013/08/film-emulation-presets-in-gmic-gimp/">film emulation posts</a>
+    brought the presets to G'MIC and GIMP users.</li>
+    <li><b>G'MIC</b> (GREYC) ships more than 1100 color CLUTs on its
+    <a href="https://gmic.eu/color_presets/">Color Presets</a> page, each
+    downloadable as a HaldCLUT PNG.</li>
+    <li><b>GIMP</b> issue
+    <a href="https://gitlab.gnome.org/GNOME/gimp/-/work_items/15505">#15505</a>,
+    opened by Alx Sa, the PSD adjustment layer checklist this filter
+    answers.</li>
+  </ul>
+  <p>The format notes follow the Cube LUT Specification 1.0, Blackmagic's
+  description of Resolve's <code>.cube</code>, and OpenColorIO's reading of
+  <code>.3dl</code> bit depths.</p>
+</section>
+
+</main>
+
+<footer class="mast foot">
+  <hr class="strip">
+  <p><a href="https://github.com/sandbranch/gegl-lut">github.com/sandbranch/gegl-lut</a> |
+  <a href="https://github.com/sandbranch/gegl-lut/issues">Issues</a> |
+  License: LGPL version 3 or later
+  (<a href="https://github.com/sandbranch/gegl-lut/blob/main/COPYING.LESSER">COPYING.LESSER</a>,
+  <a href="https://github.com/sandbranch/gegl-lut/blob/main/COPYING">COPYING</a>)</p>
+  <p class="fine">Screenshots from the repository's docs folder. The
+  test CLUT is from tests/fixtures. A sandbranch project.</p>
+</footer>
+
+</div>
+</body>
+</html>
