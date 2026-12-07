@@ -53,7 +53,7 @@ change a setting or open the filter again.
 
 Many free LUT packs exist, for example the Hald CLUT film simulation
 collection linked from RawTherapee's
-[Film Simulation](https://rawpedia.rawtherapee.com/Film_Simulation) page,
+[Film Simulation](https://rawpedia.pixls.us/film_simulation/) page,
 the CLUTs of [G'MIC](https://gmic.eu), and packs from camera makers for
 their log profiles. Each pack has its own licence and terms (some are free
 for personal use only, some need attribution); read them before you share
