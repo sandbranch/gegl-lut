@@ -7,7 +7,7 @@ Premiere, Lightroom and phone apps. It runs as a non-destructive filter:
 Colors > Color Lookup (LUT)..., with on-canvas preview and split view,
 editable later in the layer's effects and kept in XCF files.
 
-![The filter in split view: the LUT on the left, the original on the right](docs/split-view.png)
+![The filter in split view on a photo of a mountain hut, peaks and their reflection: the LUT on the left, the original on the right](docs/split-view.png)
 
 ## Why
 
@@ -157,8 +157,8 @@ Ubuntu the package `gegl`):
 
 ## Tests
 
-All of them need no network or display, and generate their LUT files
-(`tests/fixtures` holds a few small ones made for the tests).
+All of them but the last need no network or display, and generate their
+LUT files (`tests/fixtures` holds a few small ones made for the tests).
 
 - `tests/check.sh`: 205 pass/fail checks (`tests/check.c`), built and run
   twice against the native GIMP's GEGL, as usual and with AddressSanitizer and UBSan
@@ -180,6 +180,12 @@ All of them need no network or display, and generate their LUT files
 - `tests/crosscheck.sh`: against FFmpeg's `lut3d`, `haldclut` and `lut1d`
   filters (needs ffmpeg and numpy): the largest difference is 1.8e-7.
 - `tests/bench.sh`: times on a 24 megapixel image.
+- `tests/gui/shots.sh`: the screenshot above, in GIMP on a Broadway
+  display driven by a headless Chrome (needs Chrome or Chromium, node 22
+  and `../gimp-devtools`): the dialog opened from Search Actions, a
+  split-tone LUT made by `tests/gui/make-lut.py` chosen in its file
+  chooser, split view, on a CC0 photo that `tests/images/fetch.py`
+  downloads from Wikimedia Commons.
 
 ## Speed
 
@@ -203,3 +209,7 @@ compiler cannot vectorise for the base x86-64 instruction set.
 ## License
 
 LGPL version 3 or later, see COPYING.LESSER and COPYING.
+
+The photo in the screenshot is
+[Baita Segantini](https://commons.wikimedia.org/wiki/File:Baita_Segantini_(238530099).jpeg)
+by Fabrizio Lunardi, CC0, from Wikimedia Commons.

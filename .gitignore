@@ -2,3 +2,8 @@ build/
 build-*/
 tests/output/
 build-install/
+# the test photos stay out of git (tests/images/fetch.py downloads them)
+tests/images/*
+!tests/images/README.md
+!tests/images/manifest.json
+!tests/images/fetch.py
