@@ -153,8 +153,18 @@
 
 <section id="get" class="panel">
   <h2><span>+</span> Get it:</h2>
-  <p class="notice">No public release yet: a packaged release is coming.
-  Until then, build it from source.</p>
+  <h3>Download</h3>
+  <p>Release 0.1.0:
+  <a href="https://github.com/sandbranch/gegl-lut/releases/download/v0.1.0/gegl-lut-0.1.0-linux-x86_64.tar.gz"><code>gegl-lut-0.1.0-linux-x86_64.tar.gz</code></a>
+  (<a href="https://github.com/sandbranch/gegl-lut/releases/download/v0.1.0/SHA256SUMS">SHA256SUMS</a>,
+  <a href="https://github.com/sandbranch/gegl-lut/releases/tag/v0.1.0">release notes</a>).
+  Extract it into your home folder and restart GIMP:</p>
+<pre>tar -xzf gegl-lut-0.1.0-linux-x86_64.tar.gz -C ~</pre>
+  <p>That puts the operation in <code>~/.local/share/gegl-0.4/plug-ins/gegl-lut/</code>;
+  <code>INSTALL.txt</code> there says how to uninstall.</p>
+  <p class="notice">Built on Ubuntu 26.04.1 LTS (x86_64) against GIMP 3.2.8
+  and GEGL 0.4.72, for the native GIMP (not the Flatpak or Snap), and checked
+  only there. On other systems, build it from source:</p>
   <div class="cols">
     <div class="text">
       <h3>Requirements</h3>
