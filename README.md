@@ -118,6 +118,18 @@ image as it is, with one warning per version of the file and the reason
 in the dialog. Values of the image that are NaN or infinite give finite
 results.
 
+## Download
+
+[Release 0.1.0](https://github.com/sandbranch/gegl-lut/releases/tag/v0.1.0) has a build for Linux
+x86_64, [`gegl-lut-0.1.0-linux-x86_64.tar.gz`](https://github.com/sandbranch/gegl-lut/releases/download/v0.1.0/gegl-lut-0.1.0-linux-x86_64.tar.gz).
+Extract it into your home folder and restart GIMP:
+
+    tar -xzf gegl-lut-0.1.0-linux-x86_64.tar.gz -C ~
+
+It was built on Ubuntu 26.04.1 LTS (x86_64) against GIMP 3.2.8 and GEGL
+0.4.72, for the native GIMP (not the Flatpak or Snap), and checked only
+there. On other systems, or to build it yourself, build from source as below.
+
 ## Building and installing
 
 For the native GIMP 3 (the GIMP Flatpak is not supported). Needs meson,
